@@ -1,5 +1,16 @@
+# Environnement
 .venv/
-__pycache__/
 .env
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Logs et système
 *.log
-.cache/
+.DS_Store
+
+# Données Free (confidentielles)
+data/*.sqlite3
