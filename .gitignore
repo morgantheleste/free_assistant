@@ -14,3 +14,5 @@ __pycache__/
 
 # Données Free (confidentielles)
 data/*.sqlite3
+data/flows/diagnoses.json
+data/flows/apercu.txt
