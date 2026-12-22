@@ -7,7 +7,7 @@ de connaissances, diagnostics guidés et actions simulées.
     uv sync
 
 ## Données
-Placer la base fournie dans `data/prod_knowledge.sqlite3` (non versionnée).
+Placer les bases fournies dans `data/prod_knowledge.sqlite3` et `data/flows/diagnoses.json` (non versionnées).
 
 ## Lancement
     uv run assistant
