@@ -58,12 +58,21 @@ def parse_tags(raw: str | None) -> tuple[str, ...]:
 
 
 def parse_rt_title(question: str | None) -> tuple[str | None, str]:
-    """Extrait (code, titre) de '📝 RT101 - Désactiver le Wi-Fi...'."""
+    """Extrait (code, titre) d'un libellé de réponse type.
+
+    'RT101 - Désactiver le Wi-Fi...' (précédé d'un emoji) -> ('RT101', 'Désactiver le Wi-Fi...')
+    '[Mobile] Régler une facture'    -> (None, 'Régler une facture (Mobile)')
+    """
     question = clean_text(question)
     match = re.match(r"^\W*(RT\d+)\s*[-–—:]?\s*(.+)$", question)
     if match:
         return match.group(1), match.group(2).strip()
-    return None, re.sub(r"^\W+", "", question)
+    tagged = re.match(r"^\W*?\[([^\]]+)\]\s*(.+)$", question)
+    if tagged:
+        return None, f"{tagged.group(2).strip()} ({tagged.group(1).strip()})"
+    title = re.sub(r"^\W+", "", question)
+    title = re.sub(r"^RT\s*[-–—:]?\s+", "", title)
+    return None, title
 
 
 def load_articles(db_path: Path = DEFAULT_DB) -> list[Article]:
