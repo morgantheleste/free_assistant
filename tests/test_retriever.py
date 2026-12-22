@@ -149,6 +149,23 @@ def test_recherche_d_articles():
 def test_recherche_de_reponses_types_par_code():
     assert make_kb().search_replies("RT101")[0].item.code == "RT101"
 
+def test_les_copies_d_une_meme_reponse_ne_sont_montrees_qu_une_fois():
+    texte = "Connectez-vous à votre espace pour régler la facture impayée"
+    replies = [
+        StandardReply("id-a", None, "Régler une facture impayée", texte, ("Mobile",)),
+        StandardReply("id-b", "RT365", "Régler une facture impayée", texte, ("Mobile",)),
+        StandardReply("id-c", None, "Régler une facture impayée", texte + " ", ("Mobile",)),
+        StandardReply("id-d", None, "Changer de forfait", "Rendez-vous sur votre espace", ("Mobile",)),
+        StandardReply("id-e", None, "Activation Disney+", "Depuis la TV", ("Fixe",)),
+        StandardReply("id-f", None, "Code PUK", "Demande de renvoi", ("Mobile",)),
+        StandardReply("id-g", None, "Migration eSIM", "Depuis votre espace abonné", ("Mobile",)),
+        StandardReply("id-h", None, "Réglage de l'APN", "Paramètres de données", ("Mobile",)),
+        StandardReply("id-i", None, "Test de la prise", "Branchez sur une autre prise", ("Fixe",)),
+    ]
+    results = KnowledgeBase([], replies, []).search_replies("facture impayée", k=3)
+    assert len(results) == 1
+    assert results[0].item.code == "RT365"  # la copie avec code est préférée
+
 
 def test_filtre_par_tags_insensible_a_la_casse():
     kb = make_kb()

@@ -189,8 +189,22 @@ class KnowledgeBase:
     def search_replies(
         self, query: str, k: int = 3, tags: Iterable[str] | None = None
     ) -> list[SearchResult[StandardReply]]:
-        return self._replies.search(query, k, predicate=_tag_filter(tags))
-
+        """Meilleures réponses types. Les copies d'un même texte ne sont montrées qu'une fois."""
+        candidates = self._replies.search(query, k * 4, predicate=_tag_filter(tags))
+        unique: list[SearchResult[StandardReply]] = []
+        position: dict[str, int] = {}
+        for result in candidates:
+            key = " ".join(normalize(result.item.answer).split())
+            if key in position:
+                kept = unique[position[key]]
+                if kept.item.code is None and result.item.code is not None:
+                    # même texte : on préfère la copie qui porte un code RTxxx
+                    unique[position[key]] = SearchResult(result.item, kept.score)
+                continue
+            position[key] = len(unique)
+            unique.append(result)
+        return unique[:k]
+    
     def select_diagnosis(self, query: str, k: int = 1) -> list[SearchResult[Diagnosis]]:
         """Choisit le ou les arbres de diagnostic les plus proches du problème décrit."""
         return self._diagnoses.search(query, k)
