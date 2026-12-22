@@ -1,0 +1,21 @@
+[
+  {"kind": "reply", "query": "désactiver le wifi du player TV", "expected": ["RT101", "RT100"]},
+  {"kind": "reply", "query": "activer disney+", "expected_title": ["Activation Disney+"]},
+  {"kind": "reply", "query": "le client a perdu son code PUK", "expected_title": ["code PUK"]},
+  {"kind": "reply", "query": "migrer vers une eSIM", "expected_title": ["eSIM"]},
+  {"kind": "reply", "query": "facture impayée", "expected_title": ["Facture impayée"]},
+  {"kind": "reply", "query": "activer amazon prime sur freebox delta", "expected": ["RT102"]},
+  {"kind": "reply", "query": "acheter mon téléphone free flex", "expected_title": ["Free Flex"]},
+  {"kind": "reply", "query": "activer la VoLTE", "expected_title": ["VoLTE"]},
+  {"kind": "reply", "query": "résilier disney+ facturé par free", "expected": ["RT232"]},
+  {"kind": "article", "query": "activer mon offre disney+", "expected": ["192"]},
+  {"kind": "article", "query": "pourquoi free tv consomme ma data mobile", "expected": ["1834"]},
+  {"kind": "article", "query": "c'est quoi 3D Secure", "expected": ["1122"]},
+  {"kind": "article", "query": "comment accéder au freestore", "expected_title": ["Freestore"]},
+  {"kind": "diagnosis", "query": "le débit baisse le soir avec des micro-coupures", "expected": ["diag_fixed_001"]},
+  {"kind": "diagnosis", "query": "ma box n'a plus internet depuis ce matin", "expected": ["diag_fixed_001"]},
+  {"kind": "diagnosis", "query": "appels coupés et data instable selon le lieu", "expected": ["diag_mobile_001"]},
+  {"kind": "diagnosis", "query": "prélèvement rejeté et service suspendu", "expected": ["diag_billing_001"]},
+  {"kind": "diagnosis", "query": "activer disney+", "expect_empty": true},
+  {"kind": "diagnosis", "query": "voyant rouge freebox pop", "expect_empty": true}
+]
