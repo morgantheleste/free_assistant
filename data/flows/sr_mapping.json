@@ -1,0 +1,26 @@
+{
+  "SR_FIXED_ISOLATION_STEPS": {
+    "replies": ["RT104", "RT91"],
+    "comment": "Deux réponses spécifiques, à choisir selon la cause constatée (pas à envoyer ensemble). RT104 : un CPL non Free fait doublon avec le CPL de la Freebox, avec conseils sur les prises directes et multiprises. RT91 : test croisé d'alimentation (autre prise, inversion des alimentations). Ni l'une ni l'autre ne décrit le test générique sur prise principale / DTI, qui reste dans la consigne du conseiller."
+  },
+  "SR_FIXED_WIFI_OPTIMIZATION": {
+    "replies": ["RT74", "RT312"],
+    "comment": "Deux alternatives, à choisir selon la situation. RT74 : lien vers une vidéo d'optimisation du Wi-Fi (la réponse ne contient que le lien). RT312 : séparer les réseaux 2,4 GHz et 5 GHz via l'application Freebox Connect, avec les étapes détaillées, à proposer quand un problème de bandes est suspecté."
+  },
+  "SR_MOB_DEVICE_SETTINGS_BASELINE": {
+    "replies": ["RT179", "RT178"],
+    "comment": "RT179 : vérification de l'APN (Mobile Config ou saisie manuelle, surtout orientée MMS) et test de la SIM. RT178 : questionnaire de cadrage (logo 4G/5G, appels, SMS, lieu), dont la question du logo prépare mob_n3. Le premier choix automatique (RT53, Freeplug) était hors sujet."
+  }, 
+  "SR_MOB_VOLTE_VOWIFI_TROUBLESHOOT": {
+    "replies": ["6528647e0d27123378b077ac", "6852a96510222c981200a9ac"],
+    "comment": "VoLTE : compatibilité du terminal et activation de l'option (iOS, Android). VoWiFi : activation des Appels Wi-Fi. Réponses de configuration, pas de dépannage avancé : la partie technique reste dans la consigne du conseiller."
+  },
+  "SR_BILLING_REGULARIZE_REACTIVATE": {
+    "replies": ["RT365", "681db4fadf2d54541268b670", "6528646771bce58560bf9931"],
+    "comment": "Régler une facture impayée via l'Espace Abonné Mobile, avec réactivation généralement en quelques minutes après paiement (l'outil reactivation_eta donne 15 à 240 minutes : s'y fier pour annoncer un délai). RT365 propose aussi la borne Free ; la variante 681db4fa… ajoute l'étape 3D Secure (code par SMS). Aucun équivalent Freebox trouvé : ces réponses concernent les abonnés mobiles. Enfin 6528646771bce58560bf9931 informe que le client n'a pas payé sa facture et il faut l'inviter à regulariser sa situation"
+  },
+  "SR_PORTAL_SYNC_DELAY": {
+    "replies": [],
+    "comment": "Aucune réponse type équivalente trouvée (candidats hors sujet). Le moteur affichera la consigne du conseiller seule."
+  }
+}
