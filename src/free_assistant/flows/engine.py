@@ -34,7 +34,10 @@ _NO = frozenset({"non", "n", "no", "nope"})
 
 def parse_answer(text: str) -> Condition | None:
     """Traduit une réponse libre en yes/no d'après son premier mot ; None si ambigu."""
-    words = re.findall(r"[a-z]+", normalize(text))
+    text = normalize(text).replace("\u2019", "'")
+    if re.match(r"\s*n'", text):  # « n'a plus de wifi » : négation, pas le raccourci « n »
+        return None
+    words = re.findall(r"[a-z]+", text)
     if not words:
         return None
     if words[0] in _YES:
@@ -126,6 +129,20 @@ class FlowSession:
     def executed(self) -> tuple[ToolResult, ...]:
         """Résultats des actions confirmées puis exécutées."""
         return tuple(self._executed)
+
+    def measures(self) -> tuple[ToolResult, ...]:
+        """Relevés utiles pour répondre à la question courante (outils de lecture seulement)."""
+        node = self.current_node
+        if node is None:
+            return ()
+        return tuple(
+            self._registry.call(action.tool, self._subscriber_id, action.params)
+            for branch in node.branches
+            for action in branch.actions
+            if isinstance(action, ToolCall)
+            and action.tool in self._registry
+            and not self._registry.spec(action.tool).side_effect
+        )
 
     # --- actions -----------------------------------------------------------
     def answer(self, condition: Condition) -> StepReport:

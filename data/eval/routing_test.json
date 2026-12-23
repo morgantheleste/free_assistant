@@ -1,0 +1,17 @@
+[
+  {"query": "les vidéos se figent toutes les cinq minutes sur l'ordinateur", "expected": "diag_fixed_001"},
+  {"query": "sa fibre est bien plus lente que ce qu'on lui a vendu", "expected": "diag_fixed_001"},
+  {"query": "la communication se termine toute seule au bout d'une minute", "expected": "diag_mobile_001"},
+  {"query": "internet sur son téléphone marche en ville mais pas à la campagne", "expected": "diag_mobile_001"},
+  {"query": "il a réglé son impayé hier et il est encore restreint", "expected": "diag_billing_001"},
+  {"query": "le débit automatique n'est pas passé ce mois-ci", "expected": "diag_billing_001"},
+  {"query": "le player affiche un code erreur au démarrage", "expected": "recherche"},
+  {"query": "elle veut transférer son numéro chez nous", "expected": "recherche"},
+  {"query": "comment renvoyer l'ancienne box", "expected": "recherche"},
+  {"query": "combien coûte un répéteur wifi", "expected": "recherche"},
+  {"query": "quel forfait pour aller en Espagne", "expected": "recherche"},
+  {"query": "il est disponible jeudi pour une intervention sur place", "expected": "schedule_appointment"},
+  {"query": "contrôle à distance que son équipement est allumé", "expected": "ping_freebox"},
+  {"query": "remets sa box à jour depuis chez nous", "expected": "refresh_config"},
+  {"query": "fais remonter le problème à l'équipe technique", "expected": "open_ticket"}
+]

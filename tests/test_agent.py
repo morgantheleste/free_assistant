@@ -170,8 +170,7 @@ def test_refus_de_l_action():
 def test_conclusion_et_reponse_type_resolue():
     assistant, _ = make()
     assistant.handle("/sub S-FIX-001")
-    assistant.handle("/diag d")
-    out = text(assistant.handle("oui"))
+    out = text(assistant.handle("/diag d") + assistant.handle("oui"))
     assert "sync_events=4" in out
     assert "[RT10] Doublon CPL" in out
     assert "Conclusion : Problème de ligne" in out and "Surveiller 24h" in out

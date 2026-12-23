@@ -1,0 +1,17 @@
+[
+  {"query": "la box n'a plus internet depuis ce matin", "expected": "diag_fixed_001"},
+  {"query": "le débit s'effondre tous les soirs", "expected": "diag_fixed_001"},
+  {"query": "ses appels coupent dès qu'il bouge", "expected": "diag_mobile_001"},
+  {"query": "il ne capte presque rien chez lui avec son forfait", "expected": "diag_mobile_001"},
+  {"query": "son prélèvement a été rejeté et sa ligne est suspendue", "expected": "diag_billing_001"},
+  {"query": "elle a payé mais l'accès est toujours coupé", "expected": "diag_billing_001"},
+  {"query": "voyant rouge freebox pop", "expected": "recherche"},
+  {"query": "comment activer disney+", "expected": "recherche"},
+  {"query": "où télécharger sa facture", "expected": "recherche"},
+  {"query": "comment déplacer un rendez-vous technicien ?", "expected": "recherche"},
+  {"query": "prends un rdv technicien mardi matin", "expected": "schedule_appointment"},
+  {"query": "il voudrait que quelqu'un passe chez lui mercredi", "expected": "schedule_appointment"},
+  {"query": "rafraîchis la configuration de la box", "expected": "refresh_config"},
+  {"query": "teste si la freebox répond", "expected": "ping_freebox"},
+  {"query": "ouvre un ticket prioritaire", "expected": "open_ticket"}
+]

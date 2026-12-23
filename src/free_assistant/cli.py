@@ -10,6 +10,7 @@ from rich.panel import Panel
 from rich.text import Text
 
 from free_assistant.agent import Assistant
+from free_assistant.llm.client import default_client
 
 
 def _show(console: Console, lines: list[str]) -> None:
@@ -23,7 +24,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     args = parser.parse_args(argv)
 
     console = Console()
-    assistant = Assistant.from_files()
+    assistant = Assistant.from_files(default_client())
     _show(console, assistant.start(args.sub))
     while True:
         try:
@@ -32,5 +33,7 @@ def main(argv: Sequence[str] | None = None) -> None:
             break
         if text.strip().lower() in {"/quit", "/q", "quitter"}:
             break
-        _show(console, assistant.handle(text))
+        with console.status("Recherche…"):
+            lines = assistant.handle(text)
+        _show(console, lines)
     console.print("Au revoir.")

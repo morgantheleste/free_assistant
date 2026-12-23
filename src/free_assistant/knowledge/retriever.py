@@ -122,7 +122,7 @@ def reply_text(reply: StandardReply) -> str:
 
 # Vocabulaire des conseillers par domaine. Les arbres ne contiennent que quelques mots
 # (titre et symptômes) : sans ce lexique, « ma box n'a plus internet » ne trouverait rien.
-# Palliatif volontaire et documenté ; les embeddings ou le LLM le remplaceront à terme.
+# Palliatif volontaire et documenté.
 DOMAIN_KEYWORDS: dict[str, str] = {
     "ligne_fixe": (
         "freebox box internet connexion wifi debit lent lenteur coupure deconnexion "
@@ -175,10 +175,14 @@ class KnowledgeBase:
 
     @classmethod
     def from_files(
-        cls, db_path: Path = DEFAULT_DB, diagnoses_path: Path = DEFAULT_DIAGNOSES
+        cls,
+        db_path: Path = DEFAULT_DB,
+        diagnoses_path: Path = DEFAULT_DIAGNOSES,
     ) -> KnowledgeBase:
         return cls(
-            load_articles(db_path), load_standard_replies(db_path), load_diagnoses(diagnoses_path)
+            load_articles(db_path),
+            load_standard_replies(db_path),
+            load_diagnoses(diagnoses_path),
         )
 
     def search_articles(
@@ -204,7 +208,7 @@ class KnowledgeBase:
             position[key] = len(unique)
             unique.append(result)
         return unique[:k]
-    
+
     def select_diagnosis(self, query: str, k: int = 1) -> list[SearchResult[Diagnosis]]:
         """Choisit le ou les arbres de diagnostic les plus proches du problème décrit."""
         return self._diagnoses.search(query, k)
