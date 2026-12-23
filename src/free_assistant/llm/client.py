@@ -51,8 +51,10 @@ class LLMClient(Protocol):
 ANSWER_PROMPT = """Tu aides un conseiller du support Free pendant un appel.
 Dans `source_ids`, mets les identifiants des documents qui répondent vraiment à sa demande
 (3 au maximum, liste vide si aucun ne convient).
-Dans `answer`, donne en 1 à 3 phrases la marche à suivre, uniquement d'après ces documents.
-Mets null si aucun ne convient : n'invente jamais une procédure, un prix ou un délai."""
+Dans `answer`, écris au conseiller, en 1 à 3 phrases, les étapes concrètes lues dans ces documents,
+sans nommer les documents ni renvoyer vers eux. Parle de « l'abonné », pas de « vous ».
+Si l'information demandée n'y figure pas (un prix, par exemple), laisse `source_ids` vide et mets
+null : n'invente jamais une procédure, un prix ou un délai."""
 
 
 class OllamaClient:

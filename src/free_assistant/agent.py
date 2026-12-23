@@ -310,7 +310,10 @@ class Assistant:
             return ["Aucune source fiable pour cette demande. Résultats les plus proches, à vérifier :"
                     ] + self._show_sources(replies[:3], articles[:3], filtered)
         lines = []
-        if result.answer:
+        if isinstance(cited[0], StandardReply):
+            # Texte validé par le support : le citer tel quel, une reformulation a inventé une étape.
+            lines = [f"Réponse type à copier-coller : {cited[0].title}", "", cited[0].answer, ""]
+        elif result.answer:
             lines = ["À faire (synthèse LLM des sources ci-dessous) :", f"  {result.answer}", ""]
         return lines + self._show_sources([d for d in cited if isinstance(d, StandardReply)],
                                           [d for d in cited if isinstance(d, Article)], filtered)

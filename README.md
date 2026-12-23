@@ -5,7 +5,7 @@ langage naturel ; l'assistant retrouve les réponses types et les articles utile
 **diagnostic guidé** quand un arbre correspond, exécute des **actions simulées** (état de ligne,
 ticket…) avec confirmation, et renvoie des réponses structurées utilisables pendant l'appel.
 
-Un **LLM local** (via [Ollama](https://ollama.com)) interprète la demande et rédige une réponse à partir des sources trouvées.
+Un **LLM local** (via [Ollama](https://ollama.com)) interprète la demande et choisit les sources : réponse type affichée telle quelle, article résumé.
 Aucune clé API, aucune donnée envoyée à l'extérieur. Il est facultatif : si Ollama est absent ou en
 panne, l'assistant continue avec des règles et la recherche BM25.
 

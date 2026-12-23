@@ -69,7 +69,13 @@ def _text(lines):
 def test_reponse_sourcee():
     bot, _ = _assistant(FakeLLM(answer=Answer(source_ids=["RT1"], answer="Redémarrer.")))
     out = _text(bot.handle("voyant rouge freebox"))
-    assert "Redémarrer." in out and "[RT1]" in out and bot.proposed is None
+    assert "texte voyant rouge freebox" in out and "Redémarrer." not in out
+    assert "[RT1]" in out and bot.proposed is None
+
+
+def test_article_resume_par_le_llm():
+    bot, _ = _assistant(FakeLLM(answer=Answer(source_ids=["article-1"], answer="Redémarrer.")))
+    assert "Redémarrer." in _text(bot.handle("voyant rouge freebox"))
 
 
 def test_reponse_sans_source_valable_masquee():

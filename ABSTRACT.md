@@ -26,8 +26,8 @@ qu'une entrée à interpréter.
 - **Outils** : 17 outils simulés derrière un registre qui valide les paramètres par signature
   et **impose une confirmation** pour toute action à effet de bord.
 - **LLM local (Ollama)** : un premier appel choisit un code dans une liste fermée (arbre, action
-  ou recherche) ; pour une recherche, un second sélectionne les sources parmi 8 candidats BM25 et
-  rédige une réponse courte. Le schéma JSON interdit les codes inconnus et le code masque toute
+  ou recherche) ; pour une recherche, un second sélectionne les sources parmi 8 candidats BM25.
+  Une réponse type est affichée mot pour mot ; seul un article est résumé. Le schéma JSON interdit les codes inconnus et le code masque toute
   réponse sans source valable.
 - **Agent** : les ordres explicites (« ping la box ») passent par des règles, le reste par le LLM ;
   sans LLM, tout passe par les règles. Une proposition d'arbre passe
@@ -62,7 +62,8 @@ traite des voyants. Un cas proche (« facturé par Free » ou par Disney+) tombe
 Un premier essai demandait au modèle d'orienter et de rédiger en un seul appel : 7/15 et 5,3 s
 (`gemma3:4b`, jeu de réglage). Deux appels courts et une liste de choix fermée ont corrigé cela.
 **Réserve** : 15 phrases de contrôle, non écrites par des conseillers, et qui ont aussi servi à
-choisir le modèle. La qualité des réponses rédigées n'est pas encore mesurée.
+choisir le modèle. La qualité des résumés n'est pas encore mesurée ; en essai
+manuel, le modèle a ajouté une étape absente d'une réponse type, d'où leur affichage mot pour mot.
 
 Enseignements de l'analyse des résultats : les scores BM25 ne sont pas comparables d'une
 requête à l'autre (pas de seuil absolu de pertinence) ; un mot présent dans la moitié des
